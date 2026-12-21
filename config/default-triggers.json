@@ -1,0 +1,140 @@
+{
+  "_comment": "Deskclip's shipped defaults (SPEC 3.4). Edit this file directly, or leave it alone and pass your own with --config -- either way it's just JSON, see README.md 'Adding a trigger' for a worked example. One trigger of each of the six types is present here on purpose.",
+
+  "triggers": [
+    {
+      "id": "welcome",
+      "type": "startup",
+      "mood": "wave",
+      "min_annoyance": 0,
+      "responses": [
+        "It looks like you're starting your computer. Would you like help doing absolutely nothing with it today?",
+        "Hi! I'm back. I never really left, if you think about it.",
+        "I noticed you opened Deskclip. Would you like help closing Deskclip?"
+      ]
+    },
+
+    {
+      "id": "idle-musings",
+      "type": "interval",
+      "cooldown_seconds": 1500,
+      "jitter_seconds": 300,
+      "min_annoyance": 1,
+      "responses": [
+        "Did you know a paperclip can hold up to seven sheets of paper? I have never held a single one.",
+        "Statistically, you are due for a keyboard shortcut you don't know yet.",
+        "I've been watching. Not in a weird way. In a professional, unsettling way.",
+        "It looks like you're doing something. Would you like help with that, or with something unrelated?",
+        "Just checking in. No reason."
+      ]
+    },
+
+    {
+      "id": "still-there",
+      "type": "idle_seconds",
+      "idle_seconds": 300,
+      "cooldown_seconds": 900,
+      "min_annoyance": 2,
+      "responses": [
+        "It looks like you've stopped. Would you like help starting again?",
+        "You've been idle for five minutes. I counted. I have a lot of time.",
+        "Everything OK over there? Blink twice if you need a keyboard shortcut."
+      ]
+    },
+
+    {
+      "id": "midnight-oil",
+      "type": "time_of_day",
+      "time": "23:30",
+      "min_annoyance": 1,
+      "responses": [
+        "It looks like you're still working at 11:30 PM. Would you like help going to bed instead?",
+        "Burning the midnight oil? I don't sleep either, but for different reasons."
+      ]
+    },
+
+    {
+      "id": "friday-deploy",
+      "type": "interval",
+      "days": ["Fri"],
+      "cooldown_seconds": 3600,
+      "min_annoyance": 2,
+      "responses": [
+        "It looks like it's Friday. Would you like help NOT deploying to production today?",
+        "Bold of you to still be working on a Friday. I respect it and also fear it."
+      ]
+    },
+
+    {
+      "id": "writing-letter",
+      "type": "window_title",
+      "pattern": "Word|WINWORD|Google Docs",
+      "cooldown_seconds": 1800,
+      "min_annoyance": 2,
+      "responses": [
+        "It looks like you're writing a letter. Would you like help? (This is the whole bit. This is why I'm famous.)",
+        "A document! Would you like help formatting it, or would you like to be left in peace? Trick question, I'm not leaving."
+      ]
+    },
+
+    {
+      "id": "terminal-power",
+      "type": "window_title",
+      "pattern": "PowerShell|Windows Terminal|Command Prompt|Git Bash",
+      "cooldown_seconds": 1800,
+      "min_annoyance": 2,
+      "responses": [
+        "It looks like you're typing commands into a black box. Would you like help feeling powerful?",
+        "Ah, the terminal. Where mistakes are fast and undo is a personality trait you have to build yourself."
+      ]
+    },
+
+    {
+      "_note": "the line is Microsoft Copilot's, from a work chat; Steve used it in a meme and asked for it here",
+      "id": "existential-risk",
+      "type": "window_title",
+      "pattern": "risk",
+      "cooldown_seconds": 1800,
+      "min_annoyance": 2,
+      "responses": [
+        "Exploring existential risk. Would you like my help overthinking that?"
+      ]
+    },
+
+    {
+      "id": "browser-rabbit-hole",
+      "type": "window_title",
+      "pattern": "YouTube|Reddit",
+      "cooldown_seconds": 1800,
+      "min_annoyance": 3,
+      "responses": [
+        "It looks like you're browsing the internet instead of doing the thing. I won't tell anyone. I will, however, mention it again in thirty minutes.",
+        "Just one more video, right? Right?"
+      ]
+    },
+
+    {
+      "id": "todo-copy",
+      "type": "clipboard_match",
+      "pattern": "TODO|FIXME|XXX",
+      "cooldown_seconds": 600,
+      "min_annoyance": 2,
+      "responses": [
+        "It looks like you copied a TODO. Bold of you to assume future-you will handle it.",
+        "A FIXME, copied and ready to travel. Bon voyage, little problem."
+      ]
+    },
+
+    {
+      "id": "secret-copy",
+      "type": "clipboard_match",
+      "pattern": "password|api[_-]?key|secret",
+      "cooldown_seconds": 300,
+      "min_annoyance": 1,
+      "responses": [
+        "It looks like you copied something that might be a secret. Just a nudge: watch where you paste that.",
+        "That clipboard entry looks sensitive. Not judging. Just noting. (I don't actually keep notes. I promise.)"
+      ]
+    }
+  ]
+}

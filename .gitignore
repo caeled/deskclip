@@ -1,0 +1,9 @@
+# Someone else's separate open-source project, kept only as reference material (see README.md).
+# It has its own git history; nesting it inside this repo's tracked files would be a mess.
+reference/
+
+# Personal, per-machine runtime state -- not part of the program.
+state.json
+
+__pycache__/
+*.pyc
